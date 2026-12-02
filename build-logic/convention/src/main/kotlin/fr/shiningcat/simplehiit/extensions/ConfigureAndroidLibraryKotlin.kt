@@ -18,6 +18,8 @@ internal fun Project.configureAndroidLibraryKotlin(commonExtension: LibraryExten
         }
 
         compileSdk = ConfigLibrary.config.compileSdkVersion
+        compileSdkMinor = ConfigLibrary.config.compileSdkMinorVersion
+        testCoverage.jacocoVersion = libs.findVersion("jacoco").get().requiredVersion
         defaultConfig.apply {
             minSdk = ConfigLibrary.config.minSdkVersion
             testInstrumentationRunner = "fr.shiningcat.simplehiit.testutils.KoinTestRunner"

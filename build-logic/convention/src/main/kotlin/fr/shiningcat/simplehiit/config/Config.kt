@@ -27,6 +27,7 @@ object ConfigHandheld {
             minSdkVersion = 26,
             targetSdkVersion = 36,
             compileSdkVersion = 37,
+            compileSdkMinorVersion = 1,
             applicationId = APPLICATION_ID,
             versionCode = 26100106,
             versionName = "1.06",
@@ -45,6 +46,7 @@ object ConfigTv {
             minSdkVersion = 26,
             targetSdkVersion = 36,
             compileSdkVersion = 37,
+            compileSdkMinorVersion = 1,
             applicationId = APPLICATION_ID,
             versionCode = 26010106,
             versionName = "1.06",
@@ -63,6 +65,7 @@ object ConfigLibrary {
         AndroidLibraryConfig(
             minSdkVersion = 26,
             compileSdkVersion = 37,
+            compileSdkMinorVersion = 1,
         )
     val jvm =
         JvmConfig(
@@ -74,12 +77,14 @@ object ConfigLibrary {
 data class AndroidLibraryConfig(
     val minSdkVersion: Int,
     val compileSdkVersion: Int,
+    val compileSdkMinorVersion: Int,
 )
 
 data class AndroidConfig(
     val minSdkVersion: Int,
     val targetSdkVersion: Int,
     val compileSdkVersion: Int,
+    val compileSdkMinorVersion: Int,
     val applicationId: String,
     val versionCode: Int,
     val versionName: String,
