@@ -14,6 +14,8 @@ internal fun Project.configureAndroidAppHandheldKotlin(commonExtension: Applicat
     commonExtension.apply {
         namespace = ConfigHandheld.config.nameSpace
         compileSdk = ConfigHandheld.config.compileSdkVersion
+        compileSdkMinor = ConfigHandheld.config.compileSdkMinorVersion
+        testCoverage.jacocoVersion = libs.findVersion("jacoco").get().requiredVersion
         defaultConfig.apply {
             minSdk = ConfigHandheld.config.minSdkVersion
             testInstrumentationRunner = "fr.shiningcat.simplehiit.testutils.KoinTestRunner"
