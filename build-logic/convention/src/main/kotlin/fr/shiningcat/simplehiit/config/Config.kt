@@ -29,8 +29,8 @@ object ConfigHandheld {
             compileSdkVersion = 37,
             compileSdkMinorVersion = 1,
             applicationId = APPLICATION_ID,
-            versionCode = 26100106,
-            versionName = "1.06",
+            versionCode = 26100107,
+            versionName = "1.07",
             nameSpace = "fr.shiningcat.simplehiit.mobile.app",
         )
     val jvm =
@@ -48,8 +48,8 @@ object ConfigTv {
             compileSdkVersion = 37,
             compileSdkMinorVersion = 1,
             applicationId = APPLICATION_ID,
-            versionCode = 26010106,
-            versionName = "1.06",
+            versionCode = 26010107,
+            versionName = "1.07",
             nameSpace = "fr.shiningcat.simplehiit.tv.app",
         )
     val jvm =

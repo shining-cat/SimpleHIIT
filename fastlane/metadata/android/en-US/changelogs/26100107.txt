@@ -1,0 +1,3 @@
+Version 1.07
+
+- Maintenance: updated dependencies and Kotlin, with text-input compatibility improvements.
