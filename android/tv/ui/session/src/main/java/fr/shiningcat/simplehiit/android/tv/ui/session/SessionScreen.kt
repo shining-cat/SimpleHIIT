@@ -31,7 +31,7 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SessionScreen(
-    navigateUp: () -> Boolean,
+    navigateUp: () -> Unit,
     hiitLogger: HiitLogger,
     viewModel: SessionViewModel = koinViewModel(),
     lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current,
@@ -87,7 +87,7 @@ fun SessionScreen(
 
 @Composable
 fun SessionScreen(
-    navigateUp: () -> Boolean = { true },
+    navigateUp: () -> Unit = {},
     onAbortSession: () -> Unit = {},
     pause: () -> Unit = {},
     resume: () -> Unit = {},
@@ -153,7 +153,7 @@ fun SessionScreen(
             // we don't use the drawerValue for now
             SessionNavigationSideBar(
                 title = title,
-                onBackButtonClick = { clickOnButton() },
+                onBackButtonClick = clickOnButton,
                 backButtonLabel = buttonLabel,
             )
         },

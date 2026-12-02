@@ -27,14 +27,14 @@ import fr.shiningcat.simplehiit.commonresources.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatisticsTopAppBar(
-    navigateUp: () -> Boolean = { true },
+    navigateUp: () -> Unit = {},
     showUsersSwitch: Boolean,
     openUserPicker: () -> Unit = {},
 ) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary),
         navigationIcon = {
-            IconButton(onClick = { navigateUp() }) {
+            IconButton(onClick = navigateUp) {
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.arrow_back),
                     contentDescription = stringResource(id = R.string.back_button_content_label),

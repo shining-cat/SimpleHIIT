@@ -72,7 +72,7 @@ fun SimpleHiitNavigation(
                 }
                 entry<Screen.Session> {
                     SessionScreen(
-                        navigateUp = navigationViewModel::goBack,
+                        navigateUp = { navigationViewModel.goBack() },
                         uiArrangement = uiArrangement,
                         hiitLogger = hiitLogger,
                     )

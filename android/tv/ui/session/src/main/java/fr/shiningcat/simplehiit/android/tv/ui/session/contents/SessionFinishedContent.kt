@@ -42,7 +42,7 @@ import fr.shiningcat.simplehiit.sharedui.session.SessionViewState
 @Composable
 fun SessionFinishedContent(
     viewState: SessionViewState.Finished,
-    navigateUp: () -> Boolean = { true },
+    navigateUp: () -> Unit = {},
     @Suppress("UNUSED_PARAMETER")
     hiitLogger: HiitLogger? = null,
 ) {

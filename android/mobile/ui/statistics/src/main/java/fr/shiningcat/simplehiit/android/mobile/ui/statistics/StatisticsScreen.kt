@@ -107,7 +107,6 @@ private fun StatisticsScreen(
                     // forcing nav to home instead of up to avoid popping the backstack(which is possible after orientation change)
                     navigateUp = {
                         navigateTo(Screen.Home)
-                        true
                     },
                     showUsersSwitch = showSwitch,
                     openUserPicker = openUserPicker,

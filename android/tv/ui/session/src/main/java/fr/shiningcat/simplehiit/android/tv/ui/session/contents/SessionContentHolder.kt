@@ -31,7 +31,7 @@ fun SessionContentHolder(
     screenViewState: SessionViewState,
     onAbortSession: () -> Unit = {},
     resume: () -> Unit = {},
-    navigateUp: () -> Boolean = { true },
+    navigateUp: () -> Unit = {},
     @Suppress("UNUSED_PARAMETER")
     hiitLogger: HiitLogger? = null,
 ) {
