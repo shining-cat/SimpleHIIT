@@ -14,6 +14,8 @@ internal fun Project.configureAndroidAppTvKotlin(commonExtension: ApplicationExt
     commonExtension.apply {
         namespace = ConfigTv.config.nameSpace
         compileSdk = ConfigTv.config.compileSdkVersion
+        compileSdkMinor = ConfigTv.config.compileSdkMinorVersion
+        testCoverage.jacocoVersion = libs.findVersion("jacoco").get().requiredVersion
         defaultConfig.apply {
             minSdk = ConfigTv.config.minSdkVersion
             testInstrumentationRunner = "fr.shiningcat.simplehiit.testutils.KoinTestRunner"
