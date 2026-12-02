@@ -16,7 +16,6 @@ import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -93,12 +92,12 @@ internal class UsersRepositoryImplDeleteUserTest : AbstractMockkTest() {
                 2
             }
             //
-            val job = Job()
-            launch(job) {
-                assertThrows<CancellationException> {
-                    usersRepository.deleteUser(testUserModel)
+            val job =
+                launch {
+                    assertThrows<CancellationException> {
+                        usersRepository.deleteUser(testUserModel)
+                    }
                 }
-            }
             delay(50L)
             println("canceling job")
             job.cancelAndJoin()

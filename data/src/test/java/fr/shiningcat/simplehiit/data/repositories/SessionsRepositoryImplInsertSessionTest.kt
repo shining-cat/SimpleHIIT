@@ -17,7 +17,6 @@ import io.mockk.mockk
 import io.mockk.slot
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -118,12 +117,12 @@ internal class SessionsRepositoryImplInsertSessionTest : AbstractMockkTest() {
                 listOf(321L)
             }
             //
-            val job = Job()
-            launch(job) {
-                assertThrows<CancellationException> {
-                    sessionsRepository.insertSessionRecord(testSessionRecord)
+            val job =
+                launch {
+                    assertThrows<CancellationException> {
+                        sessionsRepository.insertSessionRecord(testSessionRecord)
+                    }
                 }
-            }
             delay(50L)
             println("canceling job")
             job.cancelAndJoin()

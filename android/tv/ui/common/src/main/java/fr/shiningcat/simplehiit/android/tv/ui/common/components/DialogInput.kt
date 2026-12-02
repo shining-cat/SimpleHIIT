@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -25,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,7 +42,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -87,18 +87,17 @@ fun DialogInput(
     pickErrorMessage: (InputError?) -> Int? = { null },
 ) {
     val input =
-        rememberSaveable(stateSaver = TextFieldValue.Saver) {
-            mutableStateOf(
-                TextFieldValue(
-                    text = inputFieldValue,
-                    selection = TextRange(inputFieldValue.length),
-                ),
-            )
-        }
-    val isError =
-        rememberSaveable { mutableStateOf(validateInput(inputFieldValue) != null) }
-    val errorMessageStringRes =
-        rememberSaveable { mutableStateOf(pickErrorMessage(validateInput(inputFieldValue))) }
+        rememberTextFieldState(
+            initialText = inputFieldValue,
+            initialSelection = TextRange(inputFieldValue.length),
+        )
+    val validationResult = validateInput(input.text.toString())
+    val isError = validationResult != null
+    val errorMessageStringRes = pickErrorMessage(validationResult)
+    val submitInput = {
+        val currentInput = input.text.toString()
+        if (validateInput(currentInput) == null) primaryAction(currentInput)
+    }
     val focusRequester = remember { FocusRequester() }
     var focusRequested by remember { mutableStateOf(false) }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -121,19 +120,10 @@ fun DialogInput(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     InputDialogBodyContent(
-                        inputValue = input.value,
-                        onInputValueChange = {
-                            input.value = it
-                            val validationResult = validateInput(it.text)
-                            val errorStringRes = pickErrorMessage(validationResult)
-                            isError.value = validationResult != null
-                            errorMessageStringRes.value = errorStringRes
-                        },
-                        isError = isError.value,
-                        errorMessageResId = errorMessageStringRes.value,
-                        onKeyboardDoneAction = {
-                            if (!isError.value) primaryAction(input.value.text)
-                        },
+                        inputState = input,
+                        isError = isError,
+                        errorMessageResId = errorMessageStringRes,
+                        onKeyboardDoneAction = submitInput,
                         inputFieldSingleLine = inputFieldSingleLine,
                         inputFieldSize = inputFieldSize,
                         keyboardType = keyboardType,
@@ -183,9 +173,9 @@ fun DialogInput(
                             .weight(1f),
                     fillHeight = true,
                     fillWidth = true,
-                    onClick = { if (isError.value.not()) primaryAction(input.value.text) },
+                    onClick = submitInput,
                     label = primaryButtonLabel,
-                    enabled = isError.value.not(),
+                    enabled = isError.not(),
                 )
             }
         },
@@ -194,8 +184,7 @@ fun DialogInput(
 
 @Composable
 private fun InputDialogBodyContent(
-    inputValue: TextFieldValue,
-    onInputValueChange: (TextFieldValue) -> Unit,
+    inputState: TextFieldState,
     isError: Boolean,
     errorMessageResId: Int?,
     onKeyboardDoneAction: () -> Unit,
@@ -256,21 +245,22 @@ private fun InputDialogBodyContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BasicTextField(
-                value = inputValue,
-                singleLine = inputFieldSingleLine,
-                onValueChange = onInputValueChange,
+                state = inputState,
+                lineLimits =
+                    if (inputFieldSingleLine) {
+                        TextFieldLineLimits.SingleLine
+                    } else {
+                        TextFieldLineLimits.MultiLine()
+                    },
                 textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface),
                 keyboardOptions =
                     KeyboardOptions(
                         keyboardType = keyboardType,
                         imeAction = ImeAction.Done,
                     ),
-                keyboardActions =
-                    KeyboardActions(
-                        onDone = {
-                            if (isError.not()) onKeyboardDoneAction()
-                        },
-                    ),
+                onKeyboardAction = {
+                    onKeyboardDoneAction()
+                },
                 modifier =
                     Modifier
                         .run {
@@ -289,7 +279,7 @@ private fun InputDialogBodyContent(
                                 onFocusRequested()
                             }
                         },
-                decorationBox = {
+                decorator = {
                     InputDialogDecoration(
                         innerTextField = it,
                         isError = isError,
