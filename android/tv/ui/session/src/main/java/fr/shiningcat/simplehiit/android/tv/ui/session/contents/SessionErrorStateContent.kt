@@ -37,7 +37,7 @@ import fr.shiningcat.simplehiit.commonresources.R as CommonResources
 @Composable
 fun SessionErrorStateContent(
     screenViewState: SessionViewState.Error,
-    navigateUp: () -> Boolean,
+    navigateUp: () -> Unit,
     onAbort: () -> Unit,
     @Suppress("UNUSED_PARAMETER")
     hiitLogger: HiitLogger? = null,
@@ -129,7 +129,7 @@ private fun SessionErrorStateContentPreview(
         Surface(shape = MaterialTheme.shapes.extraSmall) {
             SessionErrorStateContent(
                 screenViewState = sessionViewState,
-                navigateUp = { true },
+                navigateUp = {},
                 onAbort = {},
             )
         }

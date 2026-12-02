@@ -34,12 +34,12 @@ import fr.shiningcat.simplehiit.commonresources.R
 fun NavigateUpTopBar(
     @DrawableRes icon: Int,
     @StringRes label: Int,
-    onClick: () -> Boolean = { true },
+    onClick: () -> Unit = {},
 ) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary),
         navigationIcon = {
-            IconButton(onClick = { onClick() }) {
+            IconButton(onClick = onClick) {
                 Icon(
                     imageVector = ImageVector.vectorResource(icon),
                     contentDescription = stringResource(id = label),

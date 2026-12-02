@@ -41,7 +41,7 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SessionScreen(
-    navigateUp: () -> Boolean,
+    navigateUp: () -> Unit,
     uiArrangement: UiArrangement,
     hiitLogger: HiitLogger,
     viewModel: SessionViewModel = koinViewModel(),
@@ -99,7 +99,7 @@ fun SessionScreen(
 
 @Composable
 fun SessionScreen(
-    navigateUp: () -> Boolean = { true },
+    navigateUp: () -> Unit = {},
     onAbortSession: () -> Unit = {},
     pause: () -> Unit = {},
     resume: () -> Unit = {},
@@ -144,7 +144,7 @@ fun SessionScreen(
         AnimatedVisibility(visible = uiArrangement == UiArrangement.HORIZONTAL) {
             SessionSideBarComponent(
                 icon = icon,
-                onClick = { clickOnButton.invoke() },
+                onClick = clickOnButton,
                 label = label,
             )
         }
@@ -158,10 +158,7 @@ fun SessionScreen(
                 NavigateUpTopBar(
                     icon = icon,
                     label = label,
-                    onClick = {
-                        clickOnButton.invoke()
-                        true
-                    },
+                    onClick = clickOnButton,
                 )
             }
             SessionContentHolder(

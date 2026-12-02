@@ -162,7 +162,6 @@ private fun SettingsScreen(
                     label = R.string.settings_page_title,
                     onClick = {
                         navigateTo(Screen.Home)
-                        true
                     },
                 )
             }

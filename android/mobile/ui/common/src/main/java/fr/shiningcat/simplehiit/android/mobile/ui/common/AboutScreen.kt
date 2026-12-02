@@ -70,7 +70,6 @@ fun AboutScreen(
                     label = R.string.about_page_title,
                     onClick = {
                         navigateTo(Screen.Home)
-                        true
                     },
                 )
                 AboutContentVertical()
